@@ -81,9 +81,9 @@ function check(label, ok, detail = '') {
 }
 
 const browser = await chromium.launch({ channel: 'chrome' });
-// The owner's network is served a stub `/consent.js` (the `no-ga-for-me` rule), and this
-// live check runs from inside that range — so it asks for the real loader the same way the
-// consent gate and the compliance check do.
+// 🔴 the owner-network stub was REMOVED from every site on 11 December 2026, so the
+// `X-Nodejs-Audit` header below is now INERT — `/consent.js` is the real loader for everyone,
+// owner included, and his visits are excluded inside Google Analytics instead.
 const context = await browser.newContext({ extraHTTPHeaders: { 'X-Nodejs-Audit': '1' } });
 const page = await context.newPage();
 

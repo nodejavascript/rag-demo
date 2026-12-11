@@ -31,6 +31,7 @@ function check(label, ok, detail = '') {
 
 /** A fresh visit, with every request to Google recorded. */
 async function visit(label, { click, seed, ownerOff = false, query = '' } = {}) {
+  // 🔴 the owner-network stub was REMOVED from every site on 11 December 2026 and the X-Nodejs-Audit header is now INERT — /consent.js is the real loader for everyone, owner included, and his visits are excluded inside Google Analytics instead.
   // 🔴 THE OWNER'S OWN NETWORK IS SERVED A STUB `/consent.js` (the `no-ga-for-me` rule on
   // `dvs-sites`), and these live checks run from this machine — inside that range. Without this
   // header the banner never appears, so `#consentAccept` is never clickable and the LIVE gate
