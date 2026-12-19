@@ -268,6 +268,7 @@ test('a file dropped anywhere on the BOX is read — not only on the textarea', 
 });
 
 test('a document can be pasted and indexed, and the charts draw', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   if (!page) return t.skip('no browser');
   await paste(await diary());
   const stat = await page.locator('#paste-stat').innerText();
@@ -396,6 +397,7 @@ test('a question the document does not answer is refused on the page', async (t)
  * top again, and the reader is told what happened.
  */
 test('deleting a document puts the page back to its home state', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   if (!page) return t.skip('no browser');
 
   await paste(await diary());
@@ -444,6 +446,7 @@ test('deleting a document puts the page back to its home state', async (t) => {
  * tests prove the counting, and only this can prove the reader ever sees it.
  */
 test('a refusal says which words the document does not have', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   if (!page) return t.skip('no browser');
 
   await paste(await diary());
@@ -490,6 +493,7 @@ test('a refusal says which words the document does not have', async (t) => {
  * things. The unit tests cover the guards; this proves the page stays clean.
  */
 test('a well-formed document is not accused of contradicting itself', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   if (!page) return t.skip('no browser');
 
   await paste(await diary());
@@ -821,7 +825,8 @@ test('the cookie bar does not sit on top of the footer it belongs to', async (t)
 
 /* ------------------------------------------------------------- while it reads */
 
-test('the index streams real progress, then the result, and never an error', async () => {
+test('the index streams real progress, then the result, and never an error', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   // 🔴 THE CONTRACT THE CHART DEPENDS ON, READ OFF THE ENDPOINT IN A REAL BROWSER. George,
   // 20 Sep 2026: *"can we show a chart while its indexing?"* The chart is only honest if the
   // numbers behind it are real, so this asserts the shape: progress lines first, each carrying a
@@ -883,7 +888,8 @@ test('the index streams real progress, then the result, and never an error', asy
   assert.doesNotMatch(JSON.stringify(seen.progress), /"stage":"(?!reading|embedding|saving)/, 'no invented stages');
 });
 
-test('and the page shows the chart while it is reading, then puts it away', async () => {
+test('and the page shows the chart while it is reading, then puts it away', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   if (!page) return t.skip('no browser');
 
   await paste(await diary());
@@ -994,6 +1000,7 @@ test('the page never moves the reader on its own', async () => {
 });
 
 test('the width of a bar IS the period the entry states', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   if (!page) return t.skip('no browser');
 
   // 🔴 GEORGE'S ASK, MEASURED OFF THE PIXELS. 20 Sep 2026, on his own resume: *"can you make the
@@ -1103,6 +1110,7 @@ test('the width of a bar IS the period the entry states', async (t) => {
 });
 
 test('and a diary draws days as marks instead of bars', async (t) => {
+  if (!modelUp) return t.skip(modelNote);
   if (!page) return t.skip('no browser');
   // The other half of *"i suppose i should assume it will not always be a resume"*: the same chart,
   // no mode switch, a document whose entries are single days.
